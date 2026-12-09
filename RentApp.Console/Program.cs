@@ -117,37 +117,79 @@
 // decimal ltFee = CalculateLateFee(1000,0);
 // Console.WriteLine($"{ltFee}");
 
-using System.Reflection.Metadata;
 
-int GetDaysLate(DateOnly today , DateOnly dueDate)
-{
-    int dayLate = today.DayNumber - dueDate.DayNumber;
-    if(dayLate < 0)
-    {
+
+// int GetDaysLate(DateOnly today , DateOnly dueDate)
+// {
+//     int dayLate = today.DayNumber - dueDate.DayNumber;
+//     if(dayLate < 0)
+//     {
        
-        return today.DayNumber - dueDate.DayNumber;
-    }
-    else if(today == dueDate)
-    {
+//         return today.DayNumber - dueDate.DayNumber;
+//     }
+//     else if(today == dueDate)
+//     {
         
-        return 0;
-    }
-    else
-    {
+//         return 0;
+//     }
+//     else
+//     {
         
-        return today.DayNumber - dueDate.DayNumber;
-    }
+//         return today.DayNumber - dueDate.DayNumber;
+//     }
     
-}
- int days = GetDaysLate(new DateOnly(2026,12,4) , new DateOnly(2026,12,1));
-Console.WriteLine(days > 0 ? $"Over due by {Math.Abs(days)} days" : $" due in {Math.Abs(days)} days");
+// }
+//  int days = GetDaysLate(new DateOnly(2026,12,4) , new DateOnly(2026,12,1));
+// Console.WriteLine(days > 0 ? $"Over due by {Math.Abs(days)} days" : $" due in {Math.Abs(days)} days");
 
- string  GetStatus(int daysLate , bool isPaid)
- {
-    if(isPaid) return "Paid";
-   if(daysLate < 0 ) return  $"due in {daysLate} days";
+//  string  GetStatus(int daysLate , bool isPaid)
+//  {
+//     if(isPaid) return "Paid";
+//    if(daysLate < 0 ) return  $"due in {daysLate} days";
    
-    return $"Overdue by {daysLate} days";   
- }
+//     return $"Overdue by {daysLate} days";   
+//  }
     
-   Console.WriteLine($"status {GetStatus(0, true)}");
+//    Console.WriteLine($"status {GetStatus(0, true)}");
+
+/* ------------- Day 4 Class and Objects ----------------*/
+//  Tenant t = new Tenant("akshatha" , "A-16" ,10000m);
+//  Console.WriteLine(t.Name);
+// class Tenant
+// {    // properties are Pascalcase ex: Name ,DueDate
+//     // constructor parameters camelcase ex: dueDate
+//     public string  Name { get; set;}
+//     public string Flat { get; set;}
+//     public decimal Rent {get; set;}
+     
+//      // constructor
+//      public Tenant(string name, string flat , decimal rent)
+//     {
+//         Name = name;
+//         Flat = flat;
+//         Rent = rent;
+
+//     }
+   
+// }
+ 
+//  Tenant2 t = new Tenant2();
+//  t.GetTotalDue();
+//     public class Tenant2
+// {
+//     public decimal Rent{get; set;}
+//     public decimal Maitaince {get;set;}
+
+//     public decimal GetTotalDue()
+//     {
+//         return Rent + Maitaince;
+//     }
+// }
+
+/* ------------- Day 4 Tenant class (Tenant.cs) ----------------*/
+Tenant t = new Tenant("Akshatha", "9876543210", "A-16", 10000m, 2000m, new DateOnly(2026, 12, 15));
+Console.WriteLine($"{t.Name} | {t.Flat} | {t.Phone} | {t.DueDate} | {t.Rent} | {t.Maintenance} | {t.IsPaid}");
+t.MarkAsPaid();
+Console.WriteLine($"{t.IsPaid}");
+int daysLate = t.GetDaysLate(DateOnly.FromDateTime(DateTime.Today));
+Console.WriteLine($"{daysLate}");
