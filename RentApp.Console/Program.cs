@@ -186,10 +186,20 @@
 //     }
 // }
 
-/* ------------- Day 4 Tenant class (Tenant.cs) ----------------*/
-Tenant t = new Tenant("Akshatha", "9876543210", "A-16", 10000m, 2000m, new DateOnly(2026, 12, 15));
-Console.WriteLine($"{t.Name} | {t.Flat} | {t.Phone} | {t.DueDate} | {t.Rent} | {t.Maintenance} | {t.IsPaid}");
-t.MarkAsPaid();
-Console.WriteLine($"{t.IsPaid}");
-int daysLate = t.GetDaysLate(DateOnly.FromDateTime(DateTime.Today));
-Console.WriteLine($"{daysLate}");
+// /* ------------- Day 4 Tenant class (Tenant.cs) ----------------*/
+// Tenant t = new Tenant("Akshatha", "9876543210", "A-16", 10000m, 2000m, new DateOnly(2026, 12, 15));
+// Console.WriteLine($"{t.Name} | {t.Flat} | {t.Phone} | {t.DueDate} | {t.Rent} | {t.Maintenance} | {t.IsPaid}");
+// t.MarkAsPaid();
+// Console.WriteLine($"{t.IsPaid}");
+// int daysLate = t.GetDaysLate(DateOnly.FromDateTime(DateTime.Today));
+// Console.WriteLine($"{daysLate}");
+
+/*----------------- Day 5 List -------------------------*/
+// List : is collection of items of same type in order can groww or shrink.
+List<Tenant> tenants = new List<Tenant>();
+ tenants.Add(new Tenant("Akshatha", "9876543210", "A-16", 10000m, 2000m, new DateOnly(2026, 12, 15)));
+tenants.Add(new Tenant("Ravi", "9123456780", "B-101", 12000m, 1500m, new DateOnly(2026, 11, 25)));
+  foreach( Tenant t in tenants)
+{
+    Console.WriteLine($"Tenant name-{t.Name}");
+}

@@ -38,4 +38,15 @@ public class Tenant
     {
         return today.DayNumber - DueDate.DayNumber;
     }
+
+     
+     public string GetStatus(DateOnly today)
+{
+     if(IsPaid) return "Paid";
+     int dayLate = GetDaysLate(today);
+     if(dayLate < 0) return $"due in {Math.Abs(dayLate)}days";
+     if(dayLate == 0) return $"due today";
+     if(dayLate > 0 ) return $"late by {Math.Abs(dayLate)}";
+     return $"Overdue by {Math.Abs(dayLate)} days";  
+}
 }

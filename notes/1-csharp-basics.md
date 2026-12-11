@@ -86,3 +86,22 @@ Tip: read the condition out loud before writing the message.
 
 - Field = plain variable (keep private). Property = controlled access (make public).
 - Property → no `()`, Method → `()`: `t.TotalDue` vs `t.GetLateFee(today)`.
+
+## List
+
+**Definition:** A collection that stores many items of the same type, in order, and grows/shrinks automatically. (Like a JS array, but type-safe.)
+
+| Code | Meaning | Example |
+|---|---|---|
+| `List<T>` | List that holds type T | `List<Tenant>`, `List<string>` |
+| `new List<T>()` | Create empty list | `List<Tenant> tenants = new List<Tenant>();` |
+| `.Add(x)` | Add item at end | `tenants.Add(t);` |
+| `[i]` | Get item by position (starts at 0) | `tenants[0].Name` |
+| `.Count` | Number of items | `tenants.Count` |
+| `.Remove(x)` | Remove an item | `tenants.Remove(t);` |
+| `.RemoveAt(i)` | Remove by position | `tenants.RemoveAt(0);` |
+| `.Contains(x)` | Is it in the list? | `flats.Contains("A-224")` |
+| `foreach` | Go through every item | `foreach (Tenant t in tenants)` |
+
+**Steps:** Create → Add → Loop
+**Use when:** you have many of the same thing (tenants, payments, flats)
